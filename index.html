@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Job Application Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Job Application Tracker</h1>
+    <p>Track all your job applications in one place</p>
+  </header>
+
+  <main class="container">
+    <!-- Top section: Form + Stats -->
+    <section class="top-section">
+      <!-- Form Card -->
+      <div class="card form-card">
+        <h2 id="form-title">Add New Application</h2>
+        <form id="application-form">
+          <input type="hidden" id="app-id" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="company">Company<span>*</span></label>
+              <input type="text" id="company" required placeholder="e.g. TCS, Infosys" />
+            </div>
+
+            <div class="form-group">
+              <label for="role">Role<span>*</span></label>
+              <input type="text" id="role" required placeholder="e.g. Python Developer" />
+            </div>
+
+            <div class="form-group">
+              <label for="location">Location</label>
+              <input type="text" id="location" placeholder="e.g. Hyderabad" />
+            </div>
+
+            <div class="form-group">
+              <label for="date">Applied On<span>*</span></label>
+              <input type="date" id="date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="job-type">Job Type</label>
+              <select id="job-type">
+                <option value="Full-time">Full-time</option>
+                <option value="Internship">Internship</option>
+                <option value="Contract">Contract</option>
+                <option value="Part-time">Part-time</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="status">Status</label>
+              <select id="status">
+                <option value="Applied">Applied</option>
+                <option value="Interviewing">Interviewing</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="source">Source</label>
+              <select id="source">
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Naukri">Naukri</option>
+                <option value="Company Website">Company Website</option>
+                <option value="Referral">Referral</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="notes">Notes</label>
+              <textarea id="notes" rows="2" placeholder="e.g. HR name, round details, next follow up date"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="save-btn">Save Application</button>
+            <button type="button" class="btn ghost" id="reset-btn">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Stats Card -->
+      <div class="card stats-card">
+        <h2>Overview</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Total</span>
+            <span class="stat-value" id="stat-total">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Applied</span>
+            <span class="stat-value" id="stat-applied">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Interviewing</span>
+            <span class="stat-value" id="stat-interviewing">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Offers</span>
+            <span class="stat-value" id="stat-offer">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Rejected</span>
+            <span class="stat-value" id="stat-rejected">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="card filters-card">
+      <h2>Filter & Search</h2>
+      <div class="filters-grid">
+        <div class="form-group">
+          <label for="search">Search (Company / Role)</label>
+          <input type="text" id="search" placeholder="Type to search..." />
+        </div>
+
+        <div class="form-group">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="All">All</option>
+            <option value="Applied">Applied</option>
+            <option value="Interviewing">Interviewing</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sort-order">Sort by Date</label>
+          <select id="sort-order">
+            <option value="desc">Newest First</option>
+            <option value="asc">Oldest First</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="card table-card">
+      <div class="table-header">
+        <h2>Applications</h2>
+        <small id="table-count">0 records</small>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Location</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Source</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="applications-body">
+            <!-- Rows injected via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" id="empty-state">
+        No applications added yet. Start by adding one above! 🎯
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Built by Dinesh · Job Application Tracker</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
